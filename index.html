@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Para ti 💗</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ========== VARIABLES Y RESET ========== */
+      :root {
+        --rosa-suave: #ffb3c1;
+        --rosa-medio: #ff8fab;
+        --gris-claro: #f8f9fa;
+        --gris-texto: #495057;
+        --blanco: #ffffff;
+        --sombra: rgba(0, 0, 0, 0.08);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--blanco);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 30px 20px;
+        color: var(--gris-texto);
+        overflow-x: hidden;
+      }
+
+      /* ========== CONTENEDOR PRINCIPAL ========== */
+      .container {
+        max-width: 100%;
+        width: 100%;
+        text-align: center;
+      }
+
+      /* ========== TÍTULO PRINCIPAL ========== */
+      .main-title {
+        font-size: 1.75rem;
+        font-weight: 500;
+        color: var(--rosa-medio);
+        margin-bottom: 2.5rem;
+        letter-spacing: 0.5px;
+      }
+
+      /* ========== SOBRE (EMOJI) ========== */
+      .envelope-section {
+        margin: 1.5rem 0;
+      }
+
+      .envelope-emoji {
+        font-size: 100px;
+        cursor: pointer;
+        display: inline-block;
+        transition: transform 0.3s ease;
+        user-select: none;
+      }
+
+      .envelope-emoji:active {
+        transform: scale(0.9);
+      }
+
+      /* ========== MENSAJE ========== */
+      .message-container {
+        margin-top: 2rem;
+        min-height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 10px;
+      }
+
+      .message {
+        font-size: 1.15rem;
+        color: var(--gris-texto);
+        line-height: 1.7;
+        font-weight: 400;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s ease;
+        max-width: 100%;
+      }
+
+      .message.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .hint-text {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        color: #adb5bd;
+        font-weight: 300;
+      }
+
+      /* ========== GALERÍA MINIMALISTA ========== */
+      .gallery-section {
+        margin: 3.5rem 0;
+        width: 100%;
+      }
+
+      .section-title {
+        font-size: 1.125rem;
+        font-weight: 500;
+        color: var(--gris-texto);
+        margin-bottom: 2rem;
+        letter-spacing: 0.5px;
+      }
+
+      .gallery-grid {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        padding: 0 10px;
+      }
+
+      .photo-card {
+        width: 100%;
+        max-width: 350px;
+        aspect-ratio: 1;
+        background: var(--gris-claro);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px var(--sombra);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .photo-card:active {
+        transform: scale(0.98);
+      }
+
+      .photo-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 20px 15px;
+        }
+
+        .main-title {
+          font-size: 1.5rem;
+          margin-bottom: 2rem;
+        }
+
+        .envelope-emoji {
+          font-size: 90px;
+        }
+
+        .message {
+          font-size: 1.05rem;
+        }
+
+        .photo-card {
+          max-width: 100%;
+          border-radius: 12px;
+        }
+      }
+
+      /* Prevenir zoom en iOS */
+      input,
+      select,
+      textarea {
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Contenedor principal -->
+    <div class="container">
+      <!-- Título principal -->
+      <h1 class="main-title">Capsulita de amor</h1>
+
+      <!-- Sobre emoji -->
+      <div class="envelope-section">
+        <div class="envelope-emoji" id="envelope">💌</div>
+        <p class="hint-text">Toca el sobre</p>
+      </div>
+
+      <!-- Mensaje -->
+      <div class="message-container">
+        <p class="message" id="message"></p>
+      </div>
+
+      <!-- Galería minimalista -->
+      <div class="gallery-section">
+        <h2 class="section-title">I LOVE U</h2>
+        <div class="gallery-grid">
+          <div class="photo-card">
+            <img
+              src="https://ik.imagekit.io/b2yvy7rmf/Artboard%203.PNG"
+              alt="Foto"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ========== MENSAJES ROMÁNTICOS ==========
+      const messages = [
+        "Gracias por venir a mejorar mi vida 💗",
+        "Eres mi lugar favorito del mundo.",
+        "Eres el más guapo cuchurrumin.",
+        "Te mando un besito.",
+        "Siempre estoy pensando en ti.",
+        "Te amodoro. 💗",
+        "Quiero más días contigo, más abrazos, más todo.",
+        "Te extraño cada segundo del día",
+        "Te adoro mi andy bello",
+        "Tienes el corazon más bonito del mundo.",
+      ];
+
+      let currentMessageIndex = 0;
+
+      // ========== SOBRE ANIMADO ==========
+      const envelope = document.getElementById("envelope");
+      const messageElement = document.getElementById("message");
+
+      envelope.addEventListener("click", () => {
+        // Mostrar mensaje con animación
+        messageElement.textContent = messages[currentMessageIndex];
+        messageElement.classList.remove("show");
+
+        // Forzar reflow para reiniciar la animación
+        void messageElement.offsetWidth;
+
+        messageElement.classList.add("show");
+
+        // Avanzar al siguiente mensaje
+        currentMessageIndex = (currentMessageIndex + 1) % messages.length;
+      });
+
+      // ========== INSTRUCCIONES PARA AGREGAR FOTOS ==========
+      /*
+        Para agregar tu foto:
+        1. Busca <div class="photo-card">
+        2. Reemplaza el src de la imagen con tu URL de ImageKit
+        
+        Ejemplo:
+        <img src="https://ik.imagekit.io/tu-imagen.jpg" alt="Foto" />
+        */
+    </script>
+  </body>
+</html>
